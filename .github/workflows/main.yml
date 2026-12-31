@@ -1,0 +1,67 @@
+
+name: Build Mercado Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get website files
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Setup Android
+        uses: android-actions/setup-android@v3
+
+      - name: Prepare website
+        run: |
+          mkdir -p extracted
+          find . -name '*.zip' -not -path './.git/*' -print0 |
+          while IFS= read -r -d '' f; do
+            unzip -oq "$f" -d extracted
+          done
+          INDEX=$(find . -name index.html -not -path './.git/*' -not -path './node_modules/*' -not -path './android/*' | head -n 1)
+          if [ -z "$INDEX" ]; then
+            echo "Website index.html not found"
+            exit 1
+          fi
+          mkdir -p www
+          cp -R "$(dirname "$INDEX")"/. www/
+
+      - name: Create Android project
+        run: |
+          npm init -y
+          npm install @capacitor/core @capacitor/android
+          npm install -D @capacitor/cli
+          npx cap init Mercado com.rusco.mercado --web-dir www
+          npx cap add android
+          npx cap sync android
+
+      - name: Build APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Save APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mercado-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          

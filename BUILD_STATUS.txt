@@ -1,0 +1,5 @@
+MERCADO Android project source prepared.
+
+Not yet built or signed as an APK in this environment. Not published to Google Play.
+Native push notifications are not included. The website's current Firebase web push must be separately verified, and native FCM requires RUSCO's Android Firebase app configuration.
+Backend deployment and end-to-end acceptance testing remain required as listed in the included developer handoff.

@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) && request.resource.data.role in ['buyer', 'seller'];
+      allow update: if isOwner(uid)
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','phone','store','location','whatsapp','address','paymentPreference']);
+      allow delete: if false;
+      match /tokens/{tokenId} {
+        allow read, create, update, delete: if isOwner(uid);
+      }
+    }
+
+    match /products/{productId} {
+      allow read: if resource.data.active == true;
+      allow create: if signedIn() && request.resource.data.sellerUid == request.auth.uid;
+      allow update: if signedIn() && resource.data.sellerUid == request.auth.uid
+                    && request.resource.data.sellerUid == request.auth.uid;
+      allow delete: if signedIn() && resource.data.sellerUid == request.auth.uid;
+    }
+
+    match /orders/{orderId} {
+      // Orders are created only by the authenticated createOrder Cloud Function.
+      allow create: if false;
+      allow read: if signedIn() && (resource.data.buyerUid == request.auth.uid
+                    || resource.data.sellerUids.hasAny([request.auth.uid]));
+      allow update: if signedIn()
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt'])
+                    && ((resource.data.sellerUids.hasAny([request.auth.uid])
+                         && request.resource.data.status in ['Processing','Ready / completed'])
+                        || (resource.data.buyerUid == request.auth.uid
+                         && request.resource.data.status == 'Received by buyer'));
+      allow delete: if false;
+    }
+  }
+}

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123d78">
+<title>MercadoShop | Shop • Sell • Grow</title>
+<style>
+:root{--blue:#1268c5;--navy:#123d78;--orange:#f47b20;--green:#20a447;--purple:#7a35c5;--ink:#18263b;--muted:#68758a;--line:#dce5ef;--bg:#f4f7fb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.top{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}.nav{max-width:1240px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:18px}.brand{font-size:29px;font-weight:950;letter-spacing:-1.4px;color:var(--navy);white-space:nowrap;cursor:pointer}.brand span{color:var(--orange)}.tagline{font-size:11px;color:var(--navy);font-weight:800;text-align:center;margin-top:-6px}.search{display:flex;flex:1;background:#f1f5fa;border:1px solid var(--line);border-radius:11px;padding:4px}.search input{border:0;background:transparent;outline:0;padding:9px;width:100%;min-width:80px}.search button,.btn{background:var(--blue);color:white;border-radius:9px;padding:10px 15px;font-weight:800}.btn.orange{background:var(--orange)}.btn.green{background:var(--green)}.btn.navy{background:var(--navy)}.btn.light{background:#fff;color:var(--navy);border:1px solid var(--line)}.navlinks{display:flex;gap:8px}.navlinks button{padding:9px 12px;border-radius:9px;background:#fff;border:1px solid var(--line);font-weight:750;color:var(--ink)}.wrap{max-width:1240px;margin:auto;padding:22px 20px 45px}.stage-controls{justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.page{display:none}.page.active{display:block;animation:pageIn .22s ease-out}@keyframes pageIn{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}.hero{background:linear-gradient(115deg,#eaf3ff,#fff1e3);border-radius:20px;padding:35px;display:grid;grid-template-columns:1.4fr .8fr;gap:20px;align-items:center}.eyebrow{color:var(--blue);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:900}.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-2px;margin:10px 0}.hero p{max-width:620px;color:#53647a;font-size:17px}.hero-art{background:white;border-radius:18px;text-align:center;padding:25px;box-shadow:0 12px 30px #1d477016}.cart-art{font-size:70px}.hero-art strong{display:block;color:var(--navy);font-size:22px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}.section-head h2{margin:3px 0;font-size:24px}.muted,.small{color:var(--muted)}.small{font-size:12px}.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.category{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 8px;text-align:center;font-weight:800;cursor:pointer}.category b{display:block;font-size:26px}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.product,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden}.product-img{height:145px;background:#f0f5fb;display:grid;place-items:center;font-size:58px}.product-body{padding:13px}.product h3{margin:4px 0;font-size:16px}.price{font-size:18px;font-weight:950;color:var(--green)}.product-actions{display:flex;gap:7px;margin-top:10px}.product-actions button{flex:1;padding:9px 6px;border-radius:8px;font-size:12px;font-weight:800}.panel{padding:21px;overflow:visible}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field label{display:block;font-size:13px;font-weight:800;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;border:1px solid #d7e0eb;border-radius:9px;padding:11px;background:white;outline-color:var(--blue)}.field.full{grid-column:1/-1}.notice{background:#fff6e9;border:1px solid #f8dfbd;padding:12px;border-radius:10px;color:#79532d;font-size:13px;margin:12px 0}.success{background:#eefaf1;border-color:#ccebd4;color:#176b31}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.profile-summary{background:#f1f6fd;border-radius:12px;padding:15px}.pill{display:inline-block;border-radius:30px;background:#eaf3ff;color:var(--navy);padding:4px 9px;font-size:11px;font-weight:900}.footer{background:var(--navy);color:#fff;padding:25px 20px}.footer-inner{max-width:1240px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.benefits{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;background:#eaf3ff;border:1px solid #b7d4f5;border-radius:14px;padding:14px;margin-top:24px;text-align:center}.benefits div{font-weight:800;font-size:13px}.benefits b{display:block;font-size:25px}.hide{display:none!important}.cartrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#172b47;color:white;padding:11px 17px;border-radius:10px;display:none;z-index:20;max-width:90%;text-align:center}.order-card{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}.status{font-weight:900;color:var(--green)}.footer .brand{color:white}
+@media(max-width:900px){.products{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr}.hero-art{display:none}.benefits{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.nav{flex-wrap:wrap;padding:10px 12px;gap:9px}.brand{font-size:25px}.search{order:3;flex-basis:100%}.navlinks{margin-left:auto}.navlinks button{font-size:12px;padding:8px}.wrap{padding:14px 12px 30px}.flow-head{display:block}.flow-head span{display:block;margin-top:4px}.hero{padding:23px}.hero h1{font-size:38px}.categories{grid-template-columns:repeat(2,1fr)}.formgrid,.grid2{grid-template-columns:1fr}.field.full{grid-column:auto}.benefits{grid-template-columns:repeat(2,1fr)}.product-img{height:115px}.panel{padding:16px}}
+</style></head>
+<body>
+<header class="top"><div class="nav"><div onclick="showPage('home')"><div class="brand">Mercado<span>Shop</span></div><div class="tagline">Shop • Sell • Grow</div></div><div class="search"><input id="searchInput" placeholder="Search products, shops and categories…" oninput="renderProducts()"><button onclick="renderProducts()">Search</button></div><div class="navlinks"><button id="enableNotificationsBtn" onclick="enableMercadoNotifications()">Enable notifications</button><button onclick="showPage('home')">Home</button><button onclick="showPage('cart')"> Cart <span id="cartCount">0</span></button><button onclick="showPage('login')">Sign in</button><button onclick="logout()">Sign out</button></div></div></header>
+<main class="wrap">
+<section id="home" class="page active">
+ <div class="hero">
+  <div><div class="eyebrow">THE UGANDAN MARKETPLACE</div>
+   <h1>Find it. Compare it. <span style="color:var(--orange)">Make your deal.</span></h1>
+   <p>Discover products from sellers across Uganda. Ask questions, bargain directly and agree on a payment and delivery method that works for both of you.</p>
+   <div class="actions"><button class="btn" onclick="showPage('productsPage');renderProducts()">Explore products</button><button class="btn orange" onclick="showPage('register',1,'seller')">Start selling</button></div>
+   <p class="small">Browse freely. Create an account when you want to sell, save your details or place an order.</p>
+  </div>
+  <div class="hero-art"><div class="cart-art">M</div><strong>MERCADO</strong><p class="muted">Shop • Sell • Grow</p><span class="pill">MADE FOR UGANDA</span></div>
+ </div>
+ <div class="section-head"><div><div class="eyebrow">DISCOVER</div><h2>Shop by category</h2></div></div>
+ <div class="categories">
+  <div class="category" onclick="filterCategory('Agriculture')"><b>🌾</b>Agriculture</div>
+  <div class="category" onclick="filterCategory('Electronics')"><b>📱</b>Electronics</div>
+  <div class="category" onclick="filterCategory('Fashion')"><b>👕</b>Fashion</div>
+  <div class="category" onclick="filterCategory('Automotives')"><b>🚗</b>Automotives</div>
+  <div class="category" onclick="filterCategory('Home')"><b>🏠</b>Home</div>
+  <div class="category" onclick="filterCategory('Other')"><b>🛍️</b>Other</div>
+ </div>
+ <div class="section-head"><div><div class="eyebrow">LIVE LISTINGS</div><h2>Recently listed products</h2><p class="small muted">Listings are published by independent sellers.</p></div><button class="btn light" onclick="showPage('productsPage');renderProducts()">View all</button></div>
+ <div class="products" id="productGridHome"></div>
+ <div class="benefits"><div><b>🔎</b>Discover</div><div><b>💬</b>Ask & bargain</div><div><b>🤝</b>Agree directly</div><div><b>📍</b>Local sellers</div><div><b>🔔</b>Order updates</div><div><b>📈</b>Grow a store</div></div>
+</section>
+<section id="register" class="page"><div class="section-head"><div><h2>Register on MercadoShop</h2><p class="muted">Create an account as a buyer or seller.</p></div></div><div class="panel"><form id="registerForm" onsubmit="register(event)"><div class="formgrid"><div class="field"><label>Full name</label><input id="regName" required placeholder="Your full name"></div><div class="field"><label>Phone number</label><input id="regPhone" required type="tel" placeholder="e.g. 07XXXXXXXX"></div><div class="field"><label>Email address (required for secure accounts and notifications)</label><input id="regEmail" type="email" required placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="regPassword" type="password" minlength="6" required placeholder="At least 6 characters"></div><div class="field"><label>Account type</label><select id="regRole" onchange="toggleSellerFields()"><option value="buyer">Buyer</option><option value="seller">Seller</option></select></div><div class="field seller-only hide"><label>Store name</label><input id="regStore" placeholder="Your shop name"></div><div class="field seller-only hide"><label>Store location</label><input id="regLocation" placeholder="Town / district"></div></div><button class="btn">Create account and continue</button></form></div></section>
+<section id="profile" class="page"><div class="section-head"><div><h2>Set up your profile</h2><p class="muted">Add your address, preferences and payment contact details.</p></div></div><div class="panel"><form onsubmit="saveProfile(event)"><div class="formgrid"><div class="field"><label>Full name</label><input id="profileName" required></div><div class="field"><label>Phone number</label><input id="profilePhone" required></div><div class="field"><label>Email</label><input id="profileEmail" type="email"></div><div class="field"><label>District / town</label><input id="profileTown" placeholder="e.g. Ibanda"></div><div class="field full"><label>Delivery address or preferred collection point</label><input id="profileAddress" placeholder="Area, village, landmark"></div><div class="field"><label>Preferred payment method</label><select id="profilePayment"><option>Agree with seller on WhatsApp</option><option>MTN Mobile Money (if seller accepts)</option><option>Airtel Money (if seller accepts)</option><option>Bank transfer / card (if seller accepts)</option><option>Cash on delivery / collection</option></select></div><div class="field"><label>WhatsApp number (include country code)</label><input id="profileWhatsApp" placeholder="2567XXXXXXXX"></div></div><div class="notice">Payment details are preferences only. MercadoShop does not collect or hold customer purchase money. Confirm the amount and payment recipient with the seller before sending money.</div><button class="btn green">Save profile</button></form></div><div class="actions stage-controls"><button class="btn light" type="button" onclick="showPage('register',1)">← Back</button></div></section>
+<section id="productsPage" class="page"><div class="section-head"><div><h2>Browse products</h2><p class="muted">Search, explore categories and select a product to see its details.</p></div><button class="btn light" onclick="showPage('register',1)">Home</button></div><div class="categories"><div class="category" onclick="filterCategory('All')">All</div><div class="category" onclick="filterCategory('Agriculture')">Agriculture</div><div class="category" onclick="filterCategory('Electronics')">Electronics</div><div class="category" onclick="filterCategory('Fashion')">Fashion</div><div class="category" onclick="filterCategory('Automotives')">Automotives</div><div class="category" onclick="filterCategory('Home')">Home</div></div><div class="products" id="productGridPage" style="margin-top:16px"></div><div class="actions stage-controls"><button class="btn light" type="button" onclick="showPage('profile',2)">← Back to profile</button></div></section>
+<section id="detailPage" class="page"><div class="section-head"><div><h2>Product details</h2></div><button class="btn light" onclick="showPage('productsPage',3)">← Back to products</button></div><div id="detailContent" class="panel"></div><div class="actions stage-controls"><button class="btn light" type="button" onclick="showPage('productsPage',3)">← Back to products</button></div></section>
+<section id="cart" class="page">
+<div class="section-head"><div><div class="eyebrow">Step 5 of 7</div><h2>Add to cart & checkout</h2><p class="muted">Review quantities and enter your contact and delivery details on this same page.</p></div></div>
+<div class="panel"><h3>Your selected products</h3><div id="cartItems"></div>
+<div class="cartrow"><b>Estimated subtotal</b><strong class="price" id="cartTotal">UGX 0</strong></div>
+<div class="notice">You may bargain with each seller on WhatsApp. This subtotal is an estimate; agree the final price, delivery fee and payment method directly with the seller.</div>
+<h3 style="margin-top:24px">Confirm your purchase request</h3>
+<form onsubmit="placeOrder(event)"><div class="formgrid"><div class="field"><label>Full name</label><input id="orderName" required></div><div class="field"><label>Phone number</label><input id="orderPhone" required></div><div class="field full"><label>Delivery location / collection details</label><input id="orderAddress" required placeholder="Where should the seller deliver or meet you?"></div><div class="field full"><label>Payment method you would like to discuss</label><select id="orderPayment"><option>Agree with seller on WhatsApp</option><option>MTN Mobile Money</option><option>Airtel Money</option><option>Bank transfer / card</option><option>Cash on delivery / collection</option></select></div><div class="field full"><label>Message to seller (optional)</label><textarea id="orderNote" rows="3" placeholder="Ask about discount, availability, delivery fee or payment terms…"></textarea></div></div><div class="notice">Your order request is securely submitted to MERCADO. Contact each seller on WhatsApp to agree the final price, payment and delivery arrangements.</div><button class="btn orange">Confirm order request</button></form>
+<div class="actions stage-controls"><button class="btn light" type="button" onclick="showPage('productsPage',3)">← Back to products</button></div>
+</div></section>
+<section id="payment" class="page"><div class="section-head"><div><h2>Make payment — directly to the seller</h2></div></div><div class="panel"><div class="notice">Important: MercadoShop does not receive, store or distribute purchase payments. First confirm the final price, seller identity, payment number/account and delivery arrangement with the seller on WhatsApp. Pay only after you are satisfied with the agreement.</div><div id="paymentOrders"></div><p class="muted small">Available methods depend on what the seller accepts: MTN MoMo, Airtel Money, bank transfer/card or cash on delivery/collection.</p><button class="btn green" onclick="showPage('tracking',7)">Continue to track order</button></div><div class="actions stage-controls"><button class="btn light" type="button" onclick="showPage('cart',5)">← Back to checkout</button></div></section>
+<section id="tracking" class="page"><div class="section-head"><div><h2>Track & receive your purchase</h2></div></div><div class="panel"><p class="muted">Your order requests are listed below. Contact the seller to get delivery updates and confirm when you receive your item.</p><div id="trackingList"></div></div><div class="actions stage-controls"><button class="btn light" type="button" onclick="showPage('payment',6)">← Back to payment</button><button class="btn" type="button" onclick="showPage('productsPage',3)">Shop again</button></div></section>
+<section id="login" class="page"><div class="section-head"><div><div class="eyebrow">Welcome back</div><h2>Sign in</h2></div></div><div class="panel" style="max-width:520px"><form onsubmit="login(event)"><div class="field"><label>Email address</label><input id="loginId" type="email" required></div><div class="field" style="margin:12px 0"><label>Password</label><input id="loginPassword" type="password" required></div><button class="btn">Sign in</button> <button class="btn light" type="button" onclick="resetPassword()">Forgot password?</button></form></div></section>
+<section id="sellerDash" class="page"><div class="section-head"><div><div class="eyebrow">Seller workspace</div><h2>Seller dashboard</h2><div class="actions"><button class="btn green" onclick="showPage('addProduct')">＋ Add product</button><button class="btn light" onclick="showPage('productsPage',3);renderProducts()">View marketplace</button></div></div></div><div class="grid2"><div class="panel"><h3>My store</h3><div id="sellerSummary" class="muted">Register as a seller to set up your store.</div></div><div class="panel"><h3>Marketplace access</h3><p>Seller registration and product listings are free during the initial launch.</p></div></div><div class="panel" style="margin-top:14px"><h3>My orders</h3><div id="sellerOrders"><p class="muted">Sign in to view orders.</p></div></div><div class="panel" style="margin-top:14px"><h3>My product listings</h3><div id="sellerListings"></div></div></section>
+<section id="addProduct" class="page seller-workspace"><div class="section-head"><div><div class="eyebrow">Seller onboarding · Store setup</div><h2 id="addProductHeading">Add your first product</h2><p class="muted">Your seller account is ready. Add the products you want customers to find on MercadoShop.</p></div></div><div class="panel"><form id="addProductForm" onsubmit="addProduct(event)"><div class="formgrid"><div class="field"><label>Product name *</label><input id="pName" required maxlength="100" placeholder="e.g. Wireless headphones"></div><div class="field"><label>Price (UGX) *</label><input id="pPrice" type="number" min="1" step="1" required placeholder="e.g. 150000"></div><div class="field"><label>Category *</label><select id="pCategory" required><option value="">Choose a category</option><option>Agriculture</option><option>Automotives</option><option>Electronics</option><option>Fashion</option><option>Home</option><option>Other</option></select></div><div class="field"><label>Available quantity *</label><input id="pQty" type="number" min="0" step="1" required placeholder="Number of items"></div><div class="field"><label>Product condition</label><select id="pCondition"><option>New</option><option>Used - excellent</option><option>Used - good</option><option>Refurbished</option></select></div><div class="field"><label>Product brand (optional)</label><input id="pBrand" maxlength="60" placeholder="e.g. Samsung"></div><div class="field full"><label>Product photos (optional)</label><input id="pPhoto" type="file" accept="image/*" multiple onchange="previewProductPhoto(event)"><span class="small">Select up to 3 JPG, PNG or WEBP photos (maximum 10 MB each). When you publish, photos upload directly to your Cloudinary account (hrwjml7c) using the mercado_products preset.</span><div id="photoPreview" class="small" style="margin-top:8px">No photo selected. A clear product photo helps buyers make a decision.</div></div><div class="field full"><label>Detailed product description *</label><textarea id="pDesc" rows="4" required maxlength="1200" placeholder="Describe the product, size, features, specifications, colour, what is included and any important information."></textarea></div><div class="field full"><label>Seller WhatsApp number *</label><input id="pWhatsApp" required type="tel" placeholder="e.g. 2567XXXXXXXX"><span class="small">Customers will use this number to ask questions, bargain and agree on payment and delivery with you.</span></div></div><div class="notice">Customers communicate and bargain with you directly on WhatsApp. MercadoShop does not collect the product payment. Agree the final price, delivery and payment method with each buyer.</div><div class="actions"><button class="btn green" type="submit">Publish product</button><button class="btn light" type="button" onclick="showPage('sellerDash')">Save for later / Seller dashboard</button></div></form></div></section>
+</main>
+<footer class="footer"><div class="footer-inner"><div><div class="brand">Mercado<span>Shop</span></div><p>Shop • Sell • Grow</p></div><div><b>Marketplace flow</b><p>Register · Profile · Browse · Details<br>Cart · Payment agreement · Delivery</p></div><div><b>Buyer protection reminder</b><p>Confirm seller details and final terms<br>before sending payment.</p></div></div></footer><div id="toast" class="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-messaging-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-functions-compat.js"></script>
+<script>
+const mercadoFirebaseConfig = {
+ apiKey:"AIzaSyBXdXIJRf5zSBs4XdJ4PNmRv3e6HKa9Oh8",
+ authDomain:"mercado-45f27.firebaseapp.com",
+ projectId:"mercado-45f27",
+ storageBucket:"mercado-45f27.firebasestorage.app",
+ messagingSenderId:"258813343222",
+ appId:"1:258813343222:web:9df09d3178c28a692283d7",
+ measurementId:"G-1G85WW515J"
+};
+const MERCADO_VAPID_PUBLIC_KEY="BJl-SzhFDnjJ0HwI8M-lCC9NGiahcgVO0xRYJgPQm4iAKYBqTRkJoZlqO6L7tm9AVIJ3YBYhwDqJefovA55QjHY";
+let mercadoMessaging=null, mercadoAuth=null, mercadoDb=null;
+try {
+ if(window.firebase && !firebase.apps.length) firebase.initializeApp(mercadoFirebaseConfig);
+ if(window.firebase && firebase.messaging) mercadoMessaging=firebase.messaging();
+ if(window.firebase && firebase.auth) mercadoAuth=firebase.auth();
+ if(window.firebase && firebase.firestore) mercadoDb=firebase.firestore();
+} catch(e) { console.error("Firebase initialization failed",e); }
+
+async function enableMercadoNotifications(){
+ const btn=document.getElementById("enableNotificationsBtn");
+ if(!("serviceWorker" in navigator) || !("Notification" in window) || !mercadoMessaging){
+  toast("Notifications are not supported here. Please use Chrome."); return;
+ }
+ if(!window.isSecureContext){toast("Open the HTTPS Netlify website to enable notifications.");return;}
+ try{
+  if(btn){btn.disabled=true;btn.textContent="Setting up…";}
+  const permission=await Notification.requestPermission();
+  if(permission!=="granted") throw new Error("Notification permission was not granted.");
+  const registration=await navigator.serviceWorker.register("./firebase-messaging-sw.js");
+  await navigator.serviceWorker.ready;
+  const token=await mercadoMessaging.getToken({vapidKey:MERCADO_VAPID_PUBLIC_KEY,serviceWorkerRegistration:registration});
+  if(!token) throw new Error("Firebase did not return a token. Check Web Push certificates in Firebase.");
+  if(!mercadoAuth?.currentUser || !mercadoDb) throw new Error("Please sign in to your MERCADO account before enabling notifications.");
+  await mercadoDb.collection("users").doc(mercadoAuth.currentUser.uid).collection("tokens").doc(token).set({token,platform:"web",updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+  localStorage.setItem("mercado_notifications_enabled","true");
+  toast("Notifications enabled on this device.");
+  if(btn)btn.textContent="Notifications enabled";
+ }catch(e){
+  console.error("Notification setup failed",e);toast(e.message||"Could not enable notifications.");
+  if(btn){btn.disabled=false;btn.textContent="Enable notifications";}
+ }
+}
+if(mercadoMessaging) mercadoMessaging.onMessage(payload=>{
+ const title=payload?.notification?.title||"MERCADO";
+ const body=payload?.notification?.body||"You have a new update.";
+ toast(title+": "+body);
+});
+
+// Restore the authenticated marketplace profile and subscribe to the shared catalogue.
+if(mercadoAuth){
+ mercadoAuth.onAuthStateChanged(async user=>{
+  if(!user){account=null;save('mercado_account',null);return;}
+  try{
+   const snap=await mercadoDb.collection('users').doc(user.uid).get();
+   if(!snap.exists)return;
+   account={...snap.data(),uid:user.uid,email:user.email};save('mercado_account',account);
+   if(account.role==='seller'){renderSeller();subscribeSellerOrders();}else{subscribeBuyerOrders();}
+  }catch(err){console.error('Could not load MERCADO profile',err);}
+ });
+}
+if(mercadoDb){
+ mercadoDb.collection('products').where('active','==',true).onSnapshot(snapshot=>{
+  products=snapshot.docs.map(doc=>({...doc.data(),id:doc.id}));
+  renderProducts();if(account?.role==='seller')renderSeller();
+ },err=>console.error('MERCADO product sync failed',err));
+}
+
+let products=load('mercado_products',[]).filter(p=>!(Number(p.id)>=1&&Number(p.id)<=8&&['Green Harvest Store','City Auto Parts','Digital Hub','Urban Closet','Home Comfort'].includes(p.seller))),cart=load('mercado_cart',[]),orders=load('mercado_orders',[]),account=load('mercado_account',null),profile=load('mercado_profile',null),filter='All',selectedProduct=null;
+// Legacy browser-only password records are no longer used by Firebase Authentication.
+try{localStorage.removeItem('mercado_accounts');}catch(e){}
+// Fill missing listing locations from the matching seller account when that account exists in this browser.
+let locationUpdated=false;products.forEach(p=>{if(!p.location){const sellerAccount=accounts.find(a=>a.role==='seller' && a.store===p.seller && a.location);if(sellerAccount){p.location=sellerAccount.location;locationUpdated=true;}}});if(locationUpdated)save('mercado_products',products);
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}function save(k,v){localStorage.setItem(k,JSON.stringify(v))}const money=n=>'UGX '+Number(n||0).toLocaleString('en-US');function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function showPage(id,step=null,role=null){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));let el=document.getElementById(id);if(!el)return;el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(id==='cart')renderCart();if(id==='tracking')renderTracking();if(id==='payment')renderPayment();if(id==='sellerDash')renderSeller();if(id==='addProduct'){let count=account&&account.role==='seller'?products.filter(p=>p.seller===account.store).length:0;document.getElementById('addProductHeading').textContent=count?'Add another product':'Add your first product';}if(id==='register'&&role){document.getElementById('regRole').value=role;toggleSellerFields()}}
+function toggleSellerFields(){let show=document.getElementById('regRole').value==='seller';document.querySelectorAll('.seller-only').forEach(x=>x.classList.toggle('hide',!show));document.getElementById('regStore').required=show;document.getElementById('regLocation').required=show}
+async function register(e){
+ e.preventDefault();
+ if(!mercadoAuth||!mercadoDb){toast('Firebase Authentication and Firestore are not available.');return;}
+ let role=document.getElementById('regRole').value;
+ const newAccount={name:val('regName').trim(),phone:val('regPhone').trim(),email:val('regEmail').trim().toLowerCase(),role,store:val('regStore').trim(),location:val('regLocation').trim(),createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+ if(!newAccount.email){toast('Enter an email address to create a secure account.');return;}
+ try{
+  const credential=await mercadoAuth.createUserWithEmailAndPassword(newAccount.email,val('regPassword'));
+  await mercadoDb.collection('users').doc(credential.user.uid).set(newAccount);
+  account={...newAccount,uid:credential.user.uid};save('mercado_account',account);
+  profile={name:account.name,phone:account.phone,email:account.email,whatsapp:normaliseWhatsApp(account.phone),town:account.location||'',address:'',payment:'Agree with seller on WhatsApp'};
+  save('mercado_profile',profile);
+  document.getElementById('orderName').value=profile.name;document.getElementById('orderPhone').value=profile.phone;
+  document.getElementById('profileName').value=profile.name;document.getElementById('profilePhone').value=profile.phone;document.getElementById('profileEmail').value=profile.email;document.getElementById('profileTown').value=profile.town;document.getElementById('profileWhatsApp').value=profile.whatsapp;
+  if(role==='seller'){document.getElementById('pWhatsApp').value=profile.whatsapp;toast('Seller account created. Add your first product now.');showPage('addProduct');}
+  else{toast('Buyer account created. Browse products and add items to your cart.');showPage('productsPage',3);renderProducts();}
+ }catch(err){console.error(err);toast(err.code==='auth/email-already-in-use'?'That email is already registered. Please sign in.':(err.message||'Could not create account.'));}
+}
+async function saveProfile(e){
+ e.preventDefault();
+ profile={name:val('profileName').trim(),phone:val('profilePhone').trim(),email:val('profileEmail').trim(),town:val('profileTown').trim(),address:val('profileAddress').trim(),payment:val('profilePayment'),whatsapp:normaliseWhatsApp(val('profileWhatsApp'))};
+ try{
+  if(!mercadoAuth?.currentUser||!mercadoDb)throw new Error('Sign in before saving your profile.');
+  const update={name:profile.name,phone:profile.phone,location:profile.town,whatsapp:profile.whatsapp,address:profile.address,paymentPreference:profile.payment};
+  await mercadoDb.collection('users').doc(mercadoAuth.currentUser.uid).set(update,{merge:true});
+  account={...account,...update};save('mercado_account',account);save('mercado_profile',profile);
+  document.getElementById('orderName').value=profile.name;document.getElementById('orderPhone').value=profile.phone;document.getElementById('orderAddress').value=profile.address;
+  toast('Profile saved to your MERCADO account.');showPage('productsPage',3);
+ }catch(err){toast(err.message||'Could not save profile.');}
+}
+function val(id){return document.getElementById(id).value}
+function renderProducts(){let q=(document.getElementById('searchInput')?.value||'').toLowerCase();let list=products.filter(p=>(filter==='All'||p.category===filter)&&(`${p.name} ${p.category} ${p.seller} ${p.location||''}`).toLowerCase().includes(q));let cards=list.map(p=>`<article class="product"><div class="product-img">${(p.images&&p.images.length)||p.image?`<img src="${esc((p.images&&p.images[0])||p.image)}" alt="${esc(p.name)}" style="width:100%;height:100%;object-fit:cover">`:(p.emoji||'')}</div><div class="product-body"><span class="pill">${esc(p.category)}</span><h3>${esc(p.name)}</h3><div class="price">${money(p.price)}</div><div class="small">Shop: ${esc(p.seller)} · Location: ${esc(p.location||'Not provided by seller')} · ${p.qty} available</div><div class="product-actions"><button class="btn light" onclick="viewProduct(${p.id})">View details</button><button class="btn green" onclick="addToCart(${p.id})">＋ Cart</button></div><button class="btn navy" style="width:100%;margin-top:7px" onclick="contactSeller(${p.id})">Chat with seller on WhatsApp</button></div></article>`).join('')||'<p class="muted">No products have been listed yet. Sellers can register and add products here.</p>';if(document.getElementById('productGrid'))document.getElementById('productGrid').innerHTML=cards;
+if(document.getElementById('productGridPage'))document.getElementById('productGridPage').innerHTML=cards;
+if(document.getElementById('productGridHome'))document.getElementById('productGridHome').innerHTML=cards;document.getElementById('cartCount').textContent=cart.reduce((n,x)=>n+x.qty,0)}
+function filterCategory(c){filter=c;showPage('productsPage',3);renderProducts()}
+function viewProduct(id){let p=products.find(x=>String(x.id)===String(id));if(!p)return;selectedProduct=p;let pics=(p.images&&p.images.length)?p.images:(p.image?[p.image]:[]);document.getElementById('detailContent').innerHTML=`<div class="grid2"><div><div class="product-img" style="height:300px;font-size:100px;border-radius:12px">${pics.length?`<img id="mainProductImage" src="${esc(pics[0])}" alt="${esc(p.name)}" style="width:100%;height:100%;object-fit:contain">`:(p.emoji||'')}</div>${pics.length>1?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px">${pics.map((src,i)=>`<button type="button" class="btn light" style="padding:3px" onclick="document.getElementById('mainProductImage').src='${src}'"><img src="${esc(src)}" alt="Product photo ${i+1}" style="width:58px;height:52px;object-fit:cover;border-radius:6px"></button>`).join('')}</div>`:''}</div><div><span class="pill">${esc(p.category)}</span><h2>${esc(p.name)}</h2><div class="price">${money(p.price)}</div><p>${esc(p.desc||'')}</p><p><b>Shop:</b> ${esc(p.seller)}</p><p><b>Shop location:</b> ${esc(p.location||'Not provided by seller')}</p><p><b>Availability:</b> ${p.qty} in stock</p><p><b>Condition:</b> ${esc(p.condition||'Not specified')}</p>${p.brand?`<p><b>Brand:</b> ${esc(p.brand)}</p>`:''}<p class="small">Chat directly with the seller to ask questions, bargain and agree on payment and delivery.</p><div class="actions"><button class="btn green" onclick="addToCart(${p.id})">Add to cart</button><button class="btn navy" onclick="contactSeller(${p.id})">Chat with seller on WhatsApp</button></div></div></div>`;showPage('detailPage',4)}
+function addToCart(id){let p=products.find(x=>String(x.id)===String(id));if(!p)return;
+if(!mercadoAuth?.currentUser){toast('Sign in or create a buyer account to add products to your cart.');showPage('login');return;}
+if(p.sellerUid===mercadoAuth.currentUser.uid){toast('You cannot order your own listing.');return;}
+if(Number(p.qty||0)<1){toast('This product is currently out of stock.');return;}
+let row=cart.find(x=>String(x.id)===String(id));if(row)row.qty=Math.min(row.qty+1,Number(p.qty));else cart.push({id:String(id),qty:1});save('mercado_cart',cart);document.getElementById('cartCount').textContent=cart.reduce((n,x)=>n+x.qty,0);toast('Product added to cart.');}
+function renderCart(){let box=document.getElementById('cartItems');if(!cart.length){box.innerHTML='<p class="muted">Your cart is empty. Browse products to add items.</p>';document.getElementById('cartTotal').textContent=money(0);return}box.innerHTML=cart.map(row=>{let p=products.find(x=>String(x.id)===String(row.id));return p?`<div class="cartrow"><div><b>${esc(p.name)}</b><div class="small">${esc(p.seller)} · ${money(p.price)} each</div></div><div><button class="btn light" onclick="changeQty(${p.id},-1)">−</button> ${row.qty} <button class="btn light" onclick="changeQty(${p.id},1)">+</button> <button class="btn light" onclick="removeCart(${p.id})"></button></div></div>`:''}).join('');document.getElementById('cartTotal').textContent=money(cart.reduce((n,r)=>{let p=products.find(x=>String(x.id)===String(r.id));return n+(p?p.price*r.qty:0)},0))}
+function changeQty(id,d){let r=cart.find(x=>String(x.id)===String(id)),p=products.find(x=>String(x.id)===String(id));if(!r||!p)return;r.qty=Math.max(0,Math.min(p.qty,r.qty+d));cart=cart.filter(x=>x.qty>0);save('mercado_cart',cart);renderCart();document.getElementById('cartCount').textContent=cart.reduce((n,x)=>n+x.qty,0)}
+function removeCart(id){cart=cart.filter(x=>x.id!==id);save('mercado_cart',cart);renderCart();document.getElementById('cartCount').textContent=cart.reduce((n,x)=>n+x.qty,0)}
+async function placeOrder(e){
+ e.preventDefault();if(!cart.length){toast('Your cart is empty.');return;}
+ if(!mercadoAuth?.currentUser||!mercadoDb){toast('Please sign in to place an order.');return;}
+ const orderId='MC'+Date.now().toString().slice(-7);
+ const orderItems=cart.map(row=>{const p=products.find(x=>String(x.id)===String(row.id));return p?{productId:String(p.id),name:p.name,seller:p.seller,sellerUid:p.sellerUid||'',sellerPhone:p.phone||'',price:Number(p.price),qty:row.qty}:null;}).filter(Boolean);
+ const sellerUids=[...new Set(orderItems.map(i=>i.sellerUid).filter(Boolean))];
+ if(!orderItems.length||sellerUids.length===0){toast('The seller listing is not connected to the shared marketplace yet. Please try a newly published listing.');return;}
+ const order={id:orderId,buyerUid:mercadoAuth.currentUser.uid,date:new Date().toISOString(),name:val('orderName'),phone:val('orderPhone'),address:val('orderAddress'),payment:val('orderPayment'),note:val('orderNote'),status:'Request submitted',items:orderItems,sellerUids,total:orderItems.reduce((n,i)=>n+i.price*i.qty,0)};
+ try{
+  const submit= firebase.functions().httpsCallable('createOrder');
+  const result=await submit({name:order.name,phone:order.phone,address:order.address,payment:order.payment,note:order.note,items:orderItems.map(i=>({productId:i.productId,qty:i.qty}))});
+  order.id=result.data.displayId;order.docId=result.data.orderId;
+  orders.unshift({...order,date:new Date().toLocaleString()});save('mercado_orders',orders);
+  cart=[];save('mercado_cart',cart);document.getElementById('cartCount').textContent='0';
+  toast('Order request submitted. The relevant sellers will be notified.');showPage('payment',6);
+ }catch(err){console.error('Order submission failed',err);toast(err.message||'Could not submit the order. Please try again.');}
+}
+function orderWhatsApp(orderKey,itemIndex){
+ const order=orders.find(o=>String(o.docId||o.id)===String(orderKey));
+ const item=order?.items?.[Number(itemIndex)];
+ if(!order||!item){toast('Order item not found.');return;}
+ const digits=normaliseWhatsApp(item.sellerPhone||item.phone||'');
+ if(digits.length<9){toast('This seller has not added a valid WhatsApp number.');return;}
+ const msg=`Hello ${item.seller||'seller'}, I am ${order.name||'a buyer'}. I am interested in ${item.name} (quantity: ${item.qty}). Listed unit price: ${money(item.price)}. Please confirm availability and let us agree on the final price, delivery/collection and payment method. My location: ${order.address||'Not provided'}. MERCADO order ${order.id}.`;
+ window.open('https://wa.me/'+digits+'?text='+encodeURIComponent(msg),'_blank','noopener');
+}
+function normaliseWhatsApp(value){let d=String(value||'').replace(/\D/g,'');if(d.startsWith('0'))d='256'+d.slice(1);if(d.startsWith('7')||d.startsWith('3'))d='256'+d;if(d.startsWith('256'))return d;return d}
+function contactSeller(id){let p=products.find(x=>String(x.id)===String(id));if(!p)return;let digits=normaliseWhatsApp(p.phone||'');if(digits.length<9){toast('This seller has not provided a valid WhatsApp number for this listing.');return}let msg=`Hello ${p.seller}, I found your product “${p.name}” on MercadoShop. Is it still available? I would like to ask questions and discuss/bargain on the price, delivery or collection, and payment method. Listed price: ${money(p.price)}.`;window.open('https://wa.me/'+digits+'?text='+encodeURIComponent(msg),'_blank','noopener')}
+function renderPayment(){
+ const o=orders[0],box=document.getElementById('paymentOrders');
+ box.innerHTML=o?`<div class="order-card"><b>Order ${esc(o.id||o.docId)}</b><p>Estimated subtotal: <strong class="price">${money(o.total)}</strong></p><p>Preferred method: ${esc(o.payment||'Agree with seller directly')}</p>${(o.items||[]).map((item,i)=>`<div class="cartrow"><span><b>${esc(item.name)}</b><br><small class="muted">${esc(item.seller||'Seller')} · ${item.qty} × ${money(item.price)}</small></span><button class="btn green" onclick="orderWhatsApp('${esc(o.docId||o.id)}',${i})">Agree on WhatsApp</button></div>`).join('')}</div>`:'<p class="muted">No order requests yet.</p>';
+}
+function renderTracking(){
+ const box=document.getElementById('trackingList');
+ box.innerHTML=orders.length?orders.map(o=>`<div class="order-card"><b>Order ${esc(o.id||o.docId)}</b><p class="small">${esc(o.date||'')}</p><p>Estimated total: <strong>${money(o.total)}</strong></p><p>Status: <span class="status">${esc(o.status||'Request submitted')}</span></p><p class="small">Delivery / collection: ${esc(o.address||'')}</p>${(o.items||[]).map((item,i)=>`<div class="cartrow"><span>${esc(item.name)} × ${item.qty}</span><button class="btn light" onclick="orderWhatsApp('${esc(o.docId||o.id)}',${i})">Contact seller</button></div>`).join('')}${o.status!=='Received by buyer'?`<button class="btn light" onclick="markReceived('${esc(o.docId||o.id)}')">Confirm received</button>`:''}</div>`).join(''):'<p class="muted">No orders to track yet.</p>';
+}
+async function markReceived(id){
+ const o=orders.find(x=>String(x.docId||x.id)===String(id));if(!o)return;
+ try{
+  if(!mercadoDb||!mercadoAuth?.currentUser)throw new Error('Sign in to update this order.');
+  await mercadoDb.collection('orders').doc(o.docId||id).update({status:'Received by buyer',updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+  o.status='Received by buyer';save('mercado_orders',orders);renderTracking();toast('Receipt confirmed. Thank you.');
+ }catch(err){toast(err.message||'Could not confirm receipt.');}
+}
+let buyerOrdersUnsubscribe=null;
+function subscribeBuyerOrders(){
+ if(buyerOrdersUnsubscribe){buyerOrdersUnsubscribe();buyerOrdersUnsubscribe=null;}
+ if(!mercadoDb||!mercadoAuth?.currentUser)return;
+ buyerOrdersUnsubscribe=mercadoDb.collection('orders').where('buyerUid','==',mercadoAuth.currentUser.uid).onSnapshot(snapshot=>{
+  orders=snapshot.docs.map(d=>({docId:d.id,...d.data()})).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  save('mercado_orders',orders);if(document.getElementById('trackingList'))renderTracking();if(document.getElementById('paymentOrders'))renderPayment();
+ },err=>{console.error('Buyer order sync failed',err);toast('Could not load your shared order history.');});
+}
+function renderSeller(){let mine=products.filter(p=>account&&account.role==='seller'&&p.sellerUid===mercadoAuth?.currentUser?.uid);document.getElementById('sellerSummary').innerHTML=account&&account.role==='seller'?`<b>${esc(account.store)}</b><p>${esc(account.location||'')}</p><p>${mine.length} product listings</p>`:'Register or sign in with a seller account to manage your store.';document.getElementById('sellerListings').innerHTML=mine.length?mine.map(p=>`<div class="cartrow"><span style="display:flex;align-items:center;gap:10px">${(p.images&&p.images[0])||p.image?`<img src="${esc((p.images&&p.images[0])||p.image)}" alt="${esc(p.name)}" style="width:54px;height:48px;object-fit:cover;border-radius:8px">`:''}<span><b>${esc(p.name)}</b><br><small>${money(p.price)} · ${p.qty} in stock · ${esc(p.condition||'')}</small></span></span><span><span class="pill">${esc(p.category)}</span><br><button class="btn light" style="margin-top:6px;padding:6px 8px" onclick="editProduct('${p.id}')">Edit</button> <button class="btn light" style="margin-top:6px;padding:6px 8px" onclick="deleteProduct('${p.id}')">Delete</button></span></div>`).join(''):'<p class="muted">No products listed yet. Add your first product to start selling.</p>'}
+let sellerOrdersUnsubscribe=null;
+function subscribeSellerOrders(){
+ if(sellerOrdersUnsubscribe){sellerOrdersUnsubscribe();sellerOrdersUnsubscribe=null;}
+ if(!mercadoDb||!mercadoAuth?.currentUser||account?.role!=='seller')return;
+ sellerOrdersUnsubscribe=mercadoDb.collection('orders').where('sellerUids','array-contains',mercadoAuth.currentUser.uid).onSnapshot(snapshot=>{
+  const box=document.getElementById('sellerOrders');if(!box)return;
+  const rows=snapshot.docs.map(d=>({docId:d.id,...d.data()})).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  box.innerHTML=rows.length?rows.map(o=>`<div class="order-card"><b>Order ${esc(o.id||o.docId)}</b><p>Buyer: ${esc(o.name||'Buyer')} · ${esc(o.phone||'')}</p><p>Status: <span class="status">${esc(o.status||'Request submitted')}</span></p><p>${(o.items||[]).filter(i=>i.sellerUid===account.uid).map(i=>`${esc(i.name)} × ${i.qty}`).join('<br>')}</p><div class="actions"><button class="btn light" onclick="updateOrderStatus('${o.docId}','Processing')">Mark processing</button><button class="btn green" onclick="updateOrderStatus('${o.docId}','Ready / completed')">Mark ready / completed</button></div></div>`).join(''):'<p class="muted">No orders yet.</p>';
+ },err=>{console.error('Seller order subscription failed',err);toast('Could not load seller orders. Check Firestore rules.');});
+}
+async function updateOrderStatus(id,status){
+ if(!mercadoDb||!mercadoAuth?.currentUser)return;
+ try{await mercadoDb.collection('orders').doc(id).update({status,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});toast('Order status updated. The buyer will be notified.');}
+ catch(err){console.error(err);toast(err.message||'Could not update order status.');}
+}
+
+function editProduct(id){
+ const p=products.find(x=>String(x.id)===String(id));
+ if(!p||!account||p.sellerUid!==mercadoAuth?.currentUser?.uid){toast('You can only edit your own products.');return;}
+ ['pName','pPrice','pCategory','pQty','pCondition','pBrand','pDesc','pWhatsApp'].forEach(()=>{});
+ document.getElementById('pName').value=p.name||'';
+ document.getElementById('pPrice').value=p.price||'';
+ document.getElementById('pCategory').value=p.category||'';
+ document.getElementById('pQty').value=p.qty??0;
+ document.getElementById('pCondition').value=p.condition||'New';
+ document.getElementById('pBrand').value=p.brand||'';
+ document.getElementById('pDesc').value=p.desc||'';
+ document.getElementById('pWhatsApp').value=p.phone||'';
+ document.getElementById('photoPreview').innerHTML=(p.images||[]).map((u,i)=>`<img src="${esc(u)}" alt="Saved product photo ${i+1}" style="width:82px;height:70px;object-fit:cover;border-radius:8px;margin:4px">`).join('')+'<p class="small">Existing photos remain unless you select replacement photos.</p>';
+ document.getElementById('addProductForm').dataset.editId=String(p.id);
+ document.getElementById('addProductHeading').textContent='Edit product';
+ showPage('addProduct');
+}
+async function deleteProduct(id){
+ const p=products.find(x=>String(x.id)===String(id));
+ if(!p||p.sellerUid!==mercadoAuth?.currentUser?.uid){toast('You can only delete your own products.');return;}
+ if(!confirm('Delete this product listing?'))return;
+ try{
+  await mercadoDb.collection('products').doc(String(p.id)).delete();
+  products=products.filter(x=>String(x.id)!==String(id));
+  cart=cart.filter(x=>String(x.id)!==String(id));save('mercado_cart',cart);
+  renderProducts();renderSeller();toast('Product listing deleted.');
+ }catch(err){toast(err.message||'Could not delete listing.');}
+}
+function compressImage(file){return new Promise((resolve,reject)=>{let reader=new FileReader();reader.onerror=()=>reject(new Error('read'));reader.onload=()=>{let img=new Image();img.onerror=()=>reject(new Error('image'));img.onload=()=>{let max=1000,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',0.72))};img.src=reader.result};reader.readAsDataURL(file)})}
+const CLOUDINARY_CLOUD_NAME = 'hrwjml7c';
+const CLOUDINARY_UPLOAD_PRESET = 'mercado_products';
+const MAX_PRODUCT_PHOTOS = 3;
+const MAX_PHOTO_SIZE = 10 * 1024 * 1024;
+
+function validateProductPhotos(files){
+  if(files.length > MAX_PRODUCT_PHOTOS) throw new Error('Please select no more than 3 photos per product.');
+  for(const file of files){
+    if(!file.type || !file.type.startsWith('image/')) throw new Error('One selected file is not a supported image. Choose JPG, PNG or WEBP photos.');
+    if(file.size > MAX_PHOTO_SIZE) throw new Error('Each photo must be 10 MB or smaller. Please choose a smaller photo.');
+  }
+}
+
+async function previewProductPhoto(e){
+  const files=Array.from(e.target.files||[]),box=document.getElementById('photoPreview');
+  box.querySelectorAll('img').forEach(img=>{if(img.src.startsWith('blob:'))URL.revokeObjectURL(img.src);});
+  try{
+    validateProductPhotos(files);
+    if(!files.length){box.textContent='No photo selected. Add up to 3 clear photos.';return;}
+    const previews=files.map((file,i)=>`<div style="display:inline-block;margin:4px;text-align:center"><img src="${URL.createObjectURL(file)}" alt="Product preview ${i+1}" style="width:100px;height:85px;object-fit:cover;border-radius:8px"><div class="small">Photo ${i+1}</div></div>`).join('');
+    box.innerHTML=previews+`<div class="small">${files.length} photo(s) selected. They will upload to Cloudinary when you publish.</div>`;
+  }catch(err){e.target.value='';box.textContent=err.message;toast(err.message);}
+}
+
+async function uploadPhotoToCloudinary(file){
+  const endpoint=`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+  const formData=new FormData();
+  formData.append('file',file,file.name || 'mercado-product-photo');
+  formData.append('upload_preset',CLOUDINARY_UPLOAD_PRESET);
+  // The upload preset controls the destination folder. Do not override it here:
+  // this avoids conflicts with Cloudinary presets using dynamic-folder mode.
+  let response;
+  try{response=await fetch(endpoint,{method:'POST',body:formData});}
+  catch(networkError){throw new Error('Could not reach Cloudinary. Check your internet connection and try again.');}
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok){
+    const message=result?.error?.message||`Cloudinary rejected the upload (HTTP ${response.status}).`;
+    if(/preset|unsigned/i.test(message)) throw new Error(`Cloudinary upload preset problem: ${message}. Confirm that “${CLOUDINARY_UPLOAD_PRESET}” is set to Unsigned.`);
+    throw new Error(message);
+  }
+  if(!result.secure_url || !/^https:\/\//i.test(result.secure_url)) throw new Error('Cloudinary did not return a secure photo URL. Please try again.');
+  return result.secure_url;
+}
+
+async function addProduct(e){
+  e.preventDefault();
+  if(!account||account.role!=='seller'){toast('Create or sign in to a seller account first.');return;}
+  const form=e.target,photoInput=document.getElementById('pPhoto'),files=Array.from(photoInput.files||[]);
+  const submitButton=form.querySelector('button[type="submit"]'),originalText=submitButton.textContent;
+  try{validateProductPhotos(files);}catch(err){toast(err.message);return;}
+  submitButton.disabled=true;
+  try{
+    submitButton.textContent=files.length?`Uploading 0/${files.length} photos…`:'Publishing product…';
+    const images=[];
+    for(let i=0;i<files.length;i++){
+      submitButton.textContent=`Uploading ${i+1}/${files.length} photos…`;
+      images.push(await uploadPhotoToCloudinary(files[i]));
+    }
+    const editId=form.dataset.editId||'';
+    const existing=products.find(x=>String(x.id)===String(editId));
+    const finalImages=images.length?images:(existing?.images||[]);
+    const p={id:existing?String(existing.id):String(Date.now()),name:val('pName').trim(),price:Number(val('pPrice')),category:val('pCategory'),qty:Number(val('pQty')),phone:normaliseWhatsApp(val('pWhatsApp')),seller:account.store,location:account.location||'',desc:val('pDesc').trim(),condition:val('pCondition'),brand:val('pBrand').trim(),images:finalImages,image:finalImages[0]||'',emoji:'',createdAt:existing?.createdAt||new Date().toISOString(),sellerUid:mercadoAuth?.currentUser?.uid,active:true};
+    // Persist only Cloudinary HTTPS URLs, never local photo data or temporary preview URLs.
+    if(!mercadoAuth?.currentUser||!mercadoDb)throw new Error('Please sign in again before publishing.');
+    await mercadoDb.collection('products').doc(String(p.id)).set({...p,createdAt:existing?.createdAt||firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+    if(existing){const at=products.findIndex(x=>String(x.id)===String(existing.id));products[at]=p;}else{products.unshift(p);}
+    try{save('mercado_products',products);}catch(storageError){console.warn('Local cache could not be saved',storageError);}
+    toast(existing?'Product updated.':(images.length?`Product published with ${images.length} Cloudinary photo(s).`:'Product published.'));
+    form.reset();delete form.dataset.editId;
+    document.getElementById('photoPreview').textContent='No photo selected. Add up to 3 clear photos.';
+    document.getElementById('pWhatsApp').value=account.phone?normaliseWhatsApp(account.phone):'';
+    renderProducts();renderSeller();showPage('sellerDash');
+  }catch(err){
+    console.error('MERCADO Cloudinary upload/publish error:',err);
+    toast('Could not publish product: '+(err.message||'Please try again.'));
+  }finally{submitButton.disabled=false;submitButton.textContent=originalText;}
+}
+async function logout(){
+ try{if(mercadoAuth)await mercadoAuth.signOut();}catch(e){console.error(e);}
+ if(sellerOrdersUnsubscribe){sellerOrdersUnsubscribe();sellerOrdersUnsubscribe=null;}
+ if(buyerOrdersUnsubscribe){buyerOrdersUnsubscribe();buyerOrdersUnsubscribe=null;}
+ account=null;profile=null;save('mercado_account',null);save('mercado_orders',[]);
+ toast('You have signed out.');showPage('home');
+}
+async function resetPassword(){
+ const email=val('loginId').trim().toLowerCase();
+ if(!email){toast('Enter your account email first.');return;}
+ try{await mercadoAuth.sendPasswordResetEmail(email);toast('Password reset email sent. Check your inbox.');}
+ catch(err){toast(err.message||'Could not send password reset email.');}
+}
+async function login(e){
+ e.preventDefault();if(!mercadoAuth||!mercadoDb){toast('Firebase Authentication and Firestore are not available.');return;}
+ const email=val('loginId').trim().toLowerCase(),password=val('loginPassword');
+ try{
+  const credential=await mercadoAuth.signInWithEmailAndPassword(email,password);
+  const snap=await mercadoDb.collection('users').doc(credential.user.uid).get();
+  if(!snap.exists)throw new Error('Account profile was not found. Contact MERCADO support.');
+  account={...snap.data(),uid:credential.user.uid,email:credential.user.email};save('mercado_account',account);
+  profile=load('mercado_profile',null);
+  if(!profile||profile.phone!==account.phone){profile={name:account.name,phone:account.phone,email:account.email,whatsapp:normaliseWhatsApp(account.phone),town:account.location||'',address:'',payment:'Agree with seller on WhatsApp'};save('mercado_profile',profile);}
+  toast('Welcome back, '+account.name);
+  if(account.role==='seller'){showPage('sellerDash');renderSeller();subscribeSellerOrders();}
+  else{showPage('productsPage',3);renderProducts();subscribeBuyerOrders();}
+ }catch(err){console.error(err);toast(err.code==='auth/invalid-credential'?'Email or password is incorrect.':(err.message||'Sign in failed.'));}
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function init(){if(profile){document.getElementById('profileName').value=profile.name||'';document.getElementById('profilePhone').value=profile.phone||'';document.getElementById('profileEmail').value=profile.email||'';document.getElementById('profileTown').value=profile.town||'';document.getElementById('profileAddress').value=profile.address||'';document.getElementById('profileWhatsApp').value=profile.whatsapp||'';document.getElementById('profilePayment').value=profile.payment||'Agree with seller on WhatsApp';}if(account){document.getElementById('orderName').value=account.name||'';document.getElementById('orderPhone').value=account.phone||'';document.getElementById('orderAddress').value=profile?.address||'';}renderProducts()}
+init();showPage('home');
+</script></body></html>
